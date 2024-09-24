@@ -1,5 +1,3 @@
-# Gateway to Research dataset
-
 Data from the UKRI portal onto publicly funded research.
 
 We're collecting an updated data snapshot every week.
