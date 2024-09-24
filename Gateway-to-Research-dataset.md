@@ -14,13 +14,15 @@ from getters import gtr
 Gtr = gtr.GtrGetter()
 ```
 
+Below we provide simple schemas, ie column names and descriptions. Note that some columns contain no information (likely an API artefact) but their names are kept for the sake of completeness.
+
 ### Projects 
 
 ```python
 Gtr.projects
 ```
 
-Information about funded projects. Note that some columns are empty but are kept in the list below for the sake of completeness.
+Information about funded projects.
 
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
@@ -50,3 +52,14 @@ Information about funded projects. Note that some columns are empty but are kept
 | `participantValues`          | Organisations participating in the project (if available) |
 
 
+### Funds
+
+
+
+| Column                      | Description                                                                 |
+|------------------------------|-----------------------------------------------------------------------------|
+|``||
+|``||
+|``||
+|``||
+|``||
