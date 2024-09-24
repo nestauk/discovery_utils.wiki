@@ -4,19 +4,26 @@
 
 We're collecting an updated data snapshot every week.
 
-## Data tables
+## Accessing data
 
-To import the data tables, initialise the GtR data getter class
+To load the data tables, first initialise the GtR data getter class
 
 ```python
 from getters import gtr
 
+# Initialise class to access the most recent data version
 Gtr = gtr.GtrGetter()
 ```
 
-Below we provide simple schemas, ie column names and descriptions. Note that some columns contain no information (likely an API artefact) but their names are kept for the sake of completeness.
+The getters provide access to four data tables:
+- [projects](#projects): Titles and abstracts of projects funded by the UKRI
+- [funds](#funds): Data about the amount of funding for each project
+- [organisations](#organisations): List of organisations linked to the projects
+- [persons](#persons): List of people linked to the projects
 
-### Projects 
+In the following we provide simple schemas, ie column names and descriptions. Note that some columns contain no information (likely an API artefact) but their names are kept for the sake of completeness.
+
+### Projects
 
 ```python
 Gtr.projects
@@ -54,6 +61,10 @@ Information about 150,000+ projects funded by the UKRI (as of autumn 2024).
 
 ### Funds
 
+```python
+Gtr.funds
+```
+
 Information about project funding
 
 
@@ -74,6 +85,10 @@ Information about project funding
 
 ### Organisations
 
+```python
+Gtr.organisations
+```
+
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
 |`links`| Links to other GtR data tables such as projects or persons|
@@ -89,6 +104,10 @@ Information about project funding
 |`addresses`| Address of the organisation (if available)|
 
 ### Persons
+
+```python
+Gtr.persons
+```
 
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
