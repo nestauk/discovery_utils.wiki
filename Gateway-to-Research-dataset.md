@@ -34,12 +34,12 @@ Information about 150,000+ projects funded by the UKRI (as of autumn 2024).
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
 | `links`                      | Links to other GtR data tables|
-| `ext`                        | |
+| `ext`                        | n/a |
 | `id`                         | Unique database entry id|
-| `outcomeid`                  | |
+| `outcomeid`                  | n/a |
 | `href`                       | API link|
 | `created`                    | Timestamp indicating when the record was created|
-| `updated`                    | |
+| `updated`                    | n/a |
 | `identifiers`                | Project reference numbers (can be more than one)|
 | `title`                      | Title the project|
 | `status`                     | Current status of the project: 'Active' or 'Closed'|
@@ -49,13 +49,13 @@ Information about 150,000+ projects funded by the UKRI (as of autumn 2024).
 | `abstractText`               | Description of the project|
 | `techAbstractText`           | Technical description of the project (if available)|
 | `potentialImpact`            | Statement describing the potential impact of the project or research (if available)|
-| `healthCategories`           | |
-| `researchActivities`         | |
+| `healthCategories`           |n/a  |
+| `researchActivities`         |n/a  |
 | `researchSubjects`           | Research categories|
 | `researchTopics`             | Research categories (unclear what's the difference with `researchActivities`|
-| `rcukProgrammes`             | |
-| `start`                      | |
-| `end`                        | |
+| `rcukProgrammes`             |n/a  |
+| `start`                      |n/a  |
+| `end`                        |n/a  |
 | `participantValues`          | Organisations participating in the project (if available) |
 
 
@@ -71,17 +71,17 @@ Information about project funding
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
 |`links`| Links to other GtR data tables|
-|`ext`||
+|`ext`|n/a |
 |`id`| Unique database entry id|
-|`outcomeid`||
+|`outcomeid`|n/a |
 |`href`|API link|
 |`created`| Timestamp indicating when the record was created|
-|`updated`||
+|`updated`|n/a |
 |`start`| Timestamp when the funding period started |
 |`end`| Timestamp when the funding period ended |
 |`valuePounds`| Amount of funding|
 |`category`| Funding category, can be one of three values: INCOME_ACTUAL, EXPENDITURE_ACTUAL and SUPPLEMENTARY_UNIT_AWARDS. Most of the entires are INCOME_ACTUAL|
-|`type`||
+|`type`|n/a |
 
 ### Organisations
 
@@ -92,15 +92,15 @@ Gtr.organisations
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
 |`links`| Links to other GtR data tables such as projects or persons|
-|`ext`||
+|`ext`|n/a |
 |`id`| Unique database entry id|
-|`outcomeid`||
+|`outcomeid`|n/a |
 |`href`|API link|
 |`created`| Timestamp indicating when the record was created|
-|`updated`||
+|`updated`|n/a |
 |`name`| Name of the organisation |
-|`regNumber`||
-|`website`||
+|`regNumber`|n/a |
+|`website`|n/a |
 |`addresses`| Address of the organisation (if available)|
 
 ### Persons
@@ -112,16 +112,16 @@ Gtr.persons
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
 |`links`| Links to other GtR data tables such as projects and organisations|
-|`ext`||
+|`ext`|n/a |
 |`id`| Unique database entry id|
-|`outcomeid`||
+|`outcomeid`| n/a |
 |`href`|API link|
 |`created`| Timestamp indicating when the record was created|
-|`updated`||
+|`updated`|n/a |
 |`firstName`| First name |
 |`otherNames`| Other names|
 |`surname`| Last name|
-|`email`||
+|`email`|n/a |
 |`orcidId`| ORCID if available|
 
 
