@@ -22,15 +22,15 @@ Below we provide simple schemas, ie column names and descriptions. Note that som
 Gtr.projects
 ```
 
-Information about funded projects.
+Information about 150,000+ projects funded by the UKRI (as of autumn 2024).
 
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
-| `links`                      | Links to other tables in the dataset|
+| `links`                      | Links to other GtR data tables|
 | `ext`                        | |
 | `id`                         | Unique database entry id|
 | `outcomeid`                  | |
-| `href`                       | Link to the API endpoint detailing the particular project|
+| `href`                       | API link|
 | `created`                    | Timestamp indicating when the record was created|
 | `updated`                    | |
 | `identifiers`                | Project reference numbers (can be more than one)|
@@ -54,12 +54,55 @@ Information about funded projects.
 
 ### Funds
 
+Information about project funding
 
 
 | Column                      | Description                                                                 |
 |------------------------------|-----------------------------------------------------------------------------|
-|``||
-|``||
-|``||
-|``||
-|``||
+|`links`| Links to other GtR data tables|
+|`ext`||
+|`id`| Unique database entry id|
+|`outcomeid`||
+|`href`|API link|
+|`created`| Timestamp indicating when the record was created|
+|`updated`||
+|`start`| Timestamp when the funding period started |
+|`end`| Timestamp when the funding period ended |
+|`valuePounds`| Amount of funding|
+|`category`| Funding category, can be one of three values: INCOME_ACTUAL, EXPENDITURE_ACTUAL and SUPPLEMENTARY_UNIT_AWARDS. Most of the entires are INCOME_ACTUAL|
+|`type`||
+
+### Organisations
+
+| Column                      | Description                                                                 |
+|------------------------------|-----------------------------------------------------------------------------|
+|`links`| Links to other GtR data tables such as projects or persons|
+|`ext`||
+|`id`| Unique database entry id|
+|`outcomeid`||
+|`href`|API link|
+|`created`| Timestamp indicating when the record was created|
+|`updated`||
+|`name`| Name of the organisation |
+|`regNumber`||
+|`website`||
+|`addresses`| Address of the organisation (if available)|
+
+### Persons
+
+| Column                      | Description                                                                 |
+|------------------------------|-----------------------------------------------------------------------------|
+|`links`| Links to other GtR data tables such as projects and organisations|
+|`ext`||
+|`id`| Unique database entry id|
+|`outcomeid`||
+|`href`|API link|
+|`created`| Timestamp indicating when the record was created|
+|`updated`||
+|`firstName`| First name |
+|`otherNames`| Other names|
+|`surname`| Last name|
+|`email`||
+|`orcidId`| ORCID if available|
+
+
