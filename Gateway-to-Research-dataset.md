@@ -1,4 +1,6 @@
-Data from the UKRI portal onto publicly funded research.
+# Gateway to Research dataset
+
+[Gateway to Research](https://gtr.ukri.org/) (GtR) is the UKRI portal onto publicly funded research.
 
 We're collecting an updated data snapshot every week.
 
