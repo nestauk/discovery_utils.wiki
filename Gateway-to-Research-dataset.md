@@ -59,6 +59,47 @@ Information about 150,000+ projects funded by the UKRI (as of autumn 2024).
 | `participantValues`          | Organisations participating in the project (if available) |
 
 
+#### Links
+
+Projects are linked to other types of data (via the `links` field in the table above). The possible relationships and corresponding endpoints (ie, other tables) are listed below.
+
+| Relationship         | Endpoint                                   |
+|----------------------|--------------------------------------------|
+| FUND                 | funds                                      |
+| COFUND_ORG           | organisations                              |
+| COLLAB_ORG           | organisations                              |
+| FELLOW_ORG           | organisations                              |
+| LEAD_ORG             | organisations                              |
+| PARTICIPANT_ORG      | organisations                              |
+| COI_PER              | persons                                    |
+| FELLOW_PER           | persons                                    |
+| PI_PER               | persons                                    |
+| PM_PER               | persons                                    |
+| RESEARCH_COI_PER     | persons                                    |
+| RESEARCH_PER         | persons                                    |
+| STUDENT_PER          | persons                                    |
+| SUPER_PER            | persons                                    |
+| TGH_PER              | persons                                    |
+| TRANSFER             | projects                                   |
+| TRANSFER_FROM        | projects                                   |
+| STUDENTSHIP          | projects                                   |
+| STUDENTSHIP_FROM     | projects                                   |
+| ARTISTIC_AND_CREATIVE_PRODUCT | outcomes/artisticandcreativeproducts |
+| COLLABORATION        | outcomes/collaborations                    |
+| DISSEMINATION        | outcomes/disseminations                    |
+| FURTHER_FUNDING      | outcomes/furtherfundings                   |
+| IMPACT_SUMMARY       | outcomes/impactsummaries                   |
+| IP                   | outcomes/intellectualproperties            |
+| KEY_FINDING          | outcomes/keyfindings                       |
+| POLICY               | outcomes/policyinfluences                  |
+| PRODUCT              | outcomes/products                          |
+| PUBLICATION          | outcomes/publications                      |
+| RESEARCH_DATABASE_AND_MODEL | outcomes/researchdatabaseandmodels    |
+| RESEARCH_MATERIAL    | outcomes/researchmaterials                 |
+| SOFTWARE_AND_TECHNICAL_PRODUCT | outcomes/softwareandtechnicalproducts |
+| SPIN_OUT             | outcomes/spinouts                          
+
+
 ### Funds
 
 ```python
@@ -123,5 +164,7 @@ Gtr.persons
 |`surname`| Last name|
 |`email`|n/a |
 |`orcidId`| ORCID if available|
+
+
 
 
