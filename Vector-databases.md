@@ -1,0 +1,53 @@
+# How to use vector databases?
+
+We have vectorised some of our data to enable semantic searches using vectors.
+
+Presently, the vector databases are available for the datasets listed in the table below.
+
+|Dataset|Database name|Table names|Vector model
+|---|---|---|---|
+|Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|
+|Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|
+
+## Loading the database
+Here's an example how you can download vector database of Gateway to Research data (after installing this repo as a package in your project)
+
+```python
+from discovery_utils.utils import embeddings
+
+LOCAL_VECTOR_DB_PATH = PROJECT_DIR / 'tmp/vector_db'
+DB_NAME = "gtr-lancedb"
+
+embeddings.download_lancedb_embeddings(DB_NAME, local_path = LOCAL_VECTOR_DB_PATH, overwrite=False)
+db = embeddings.load_lancedb_embeddings(DB_NAME)
+
+table = db.open_table("project_embeddings")
+# Enable full text searches
+try:
+    table.create_fts_index("text")
+except:
+    pass
+```
+
+Remember to gitignore the LOCAL_VECTOR_DB_PATH
+
+## Text search
+
+Text (keyword) search can be done by indicating `query_type = "fts"`
+```
+table.search(query,query_type="fts").select(["id", "text"]).limit(10).to_pandas()
+```
+
+## Vector search
+
+Vector search involves calculating the vector and for your query and then using it with the `search` function.
+
+We have to generate the vector manually, because the lancedb vector database has been generated on a GPU-enabled machine and hence lancedb instance will try to use a GPU-optimised model and output an error if you're working on your local machine that only has CPU.
+
+```python
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+vector = model.encode([query])[0]
+table.search(vector).limit(10).to_pandas()
+```
