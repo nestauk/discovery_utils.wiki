@@ -32,7 +32,7 @@ Remember to gitignore the LOCAL_VECTOR_DB_PATH
 ## Text search
 
 Text (keyword) search can be done by indicating `query_type = "fts"`
-```
+```python
 table.search(query,query_type="fts").select(["id", "text"]).limit(10).to_pandas()
 ```
 
