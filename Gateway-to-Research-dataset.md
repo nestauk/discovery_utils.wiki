@@ -4,7 +4,7 @@
 
 We're collecting an updated data snapshot every week.
 
-## Accessing data
+## Raw data
 
 To load the data tables, first initialise the GtR data getter class
 
@@ -15,7 +15,7 @@ from getters import gtr
 Gtr = gtr.GtrGetter()
 ```
 
-The getters provide access to four data tables:
+The getters provide access to four raw data tables:
 - [projects](#projects): Titles and abstracts of projects funded by the UKRI
 - [funds](#funds): Data about the amount of funding for each project
 - [organisations](#organisations): List of organisations linked to the projects
@@ -164,6 +164,16 @@ Gtr.persons
 |`surname`| Last name|
 |`email`|n/a |
 |`orcidId`| ORCID if available|
+
+
+## Linked data
+
+The getters class also does some data wrangling to provide access to useful linked data:
+- projects_funds: GTR.projects table with added `start`, end`, `funds_id`, `funds_category`, `currencyCode` and `amount`
+- projects_persons: Project `id` and `title`; `persons_rel`, which indicates the relationship between the project and the person, and all other fields from GTR.persons table
+- projects_organisations: Project `id` and `title`; `organisations_rel`, which indicates the relationship between the project and the person, and all other fields from GTR.organisations table
+- persons_organisations: Joined up GTR.persons and GTR.organisations tables
+- projects_enriched: Same as `projects_funds` but added `url` as well
 
 
 
