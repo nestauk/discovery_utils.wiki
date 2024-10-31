@@ -1,5 +1,3 @@
-# How to use vector databases?
-
 We have vectorised some of our data to enable semantic searches using vectors.
 
 Presently, the vector databases are available for the datasets listed in the table below.
