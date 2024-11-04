@@ -26,7 +26,11 @@ except:
     pass
 ```
 
-You need to define LOCAL_VECTOR_DB_PATH because this will download the vector database locally and then load it from the local folder when you need it. Downloading it every time would be impractical as the database is fairly large (GBs). Remember to gitignore the LOCAL_VECTOR_DB_PATH!
+You need to define LOCAL_VECTOR_DB_PATH because this will download the vector database locally and then load it from the local folder when you need it. Downloading it every time would be impractical as the database is fairly large (GBs). 
+
+A good local path might look like PROJECT_DIR / "tmp/vector_db"
+
+Remember to gitignore the LOCAL_VECTOR_DB_PATH!
 
 ## Text search
 
