@@ -8,7 +8,7 @@ Presently, the vector databases are available for the datasets listed in the tab
 |Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|Yes|
 
 ## Loading the database
-Here's an example how you can download vector database of Gateway to Research data (after installing this repo as a package in your project)
+Here's an example how you can download vector database of Gateway to Research data (to test this, you could clone this repo or install this repo as a package in your own project).
 
 ```python
 from discovery_utils.utils import embeddings
