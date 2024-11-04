@@ -13,7 +13,7 @@ Here's an example how you can download vector database of Gateway to Research da
 ```python
 from discovery_utils.utils import embeddings
 
-LOCAL_VECTOR_DB_PATH = PROJECT_DIR / 'tmp/vector_db'
+LOCAL_VECTOR_DB_PATH = 'path/to/your/vector_db/folder'
 DB_NAME = "gtr-lancedb"
 
 db = embeddings.load_lancedb_embeddings(DB_NAME, local_path = LOCAL_VECTOR_DB_PATH)
