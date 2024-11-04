@@ -7,7 +7,7 @@ Presently, the vector databases are available for the datasets listed in the tab
 |Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|
 |Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|
 
-## Loading the database
+## Loading the database (general example)
 Here's an example how you can download vector database of Gateway to Research data (after installing this repo as a package in your project)
 
 ```python
@@ -16,8 +16,7 @@ from discovery_utils.utils import embeddings
 LOCAL_VECTOR_DB_PATH = PROJECT_DIR / 'tmp/vector_db'
 DB_NAME = "gtr-lancedb"
 
-embeddings.download_lancedb_embeddings(DB_NAME, local_path = LOCAL_VECTOR_DB_PATH, overwrite=False)
-db = embeddings.load_lancedb_embeddings(DB_NAME)
+db = embeddings.load_lancedb_embeddings(DB_NAME, local_path = LOCAL_VECTOR_DB_PATH)
 
 table = db.open_table("project_embeddings")
 # Enable full text searches
@@ -49,3 +48,16 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 vector = model.encode([query])[0]
 table.search(vector).limit(10).to_pandas()
 ```
+
+## Integration with data getters
+
+Some data getters have easy-to-use wrappers around these functionalities. For example:
+
+```python
+from discovery_utils.getters import gtr
+
+GTR = gtr.GtrGetters()
+
+GTR.vector_search("your query goes here")
+```
+
