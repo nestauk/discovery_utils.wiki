@@ -39,7 +39,7 @@ A good local path could look like `PROJECT_DIR / "tmp/vector_db"`
 Remember to gitignore this path!
 
 
-## Using the vector databases (general examples)
+## Using the vector databases (general examples)
 
 ### Loading the database
 Here's an example how you can download vector database of Gateway to Research data (to test this, you could clone this repo or install this repo as a package in your own project).
@@ -60,7 +60,7 @@ except:
     pass
 ```
 
-## Text search
+### Text search
 
 Text (keyword) search can be done by indicating `query_type = "fts"`
 ```python
@@ -69,7 +69,7 @@ table.search(query,query_type="fts").select(["id", "text"]).limit(10).to_pandas(
 
 You might need to run `table.create_fts_index("text")` if you're doing the search for the first time.
 
-## Vector search
+### Vector search
 
 Vector search involves calculating the vector and for your query and then using it with the `search` function.
 
