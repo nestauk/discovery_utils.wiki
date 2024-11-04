@@ -2,10 +2,10 @@ We have vectorised some of our data to enable semantic searches using vectors.
 
 Presently, the vector databases are available for the datasets listed in the table below.
 
-|Dataset|Database name|Table names|Vector model
-|---|---|---|---|
-|Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|
-|Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|
+|Dataset|Database name|Table names|Vector model|Data getter integration|
+|---|---|---|---|---|
+|Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|Yes|
+|Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|No|
 
 ## Loading the database
 Here's an example how you can download vector database of Gateway to Research data (after installing this repo as a package in your project)
