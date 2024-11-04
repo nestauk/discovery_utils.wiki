@@ -56,7 +56,7 @@ Some data getters have easy-to-use wrappers around these functionalities. For ex
 ```python
 from discovery_utils.getters import gtr
 
-GTR = gtr.GtrGetters()
+GTR = gtr.GtrGetters(vector_db_path = 'path/to/your/vector_db/folder')
 
 GTR.vector_search("your query goes here")
 ```
