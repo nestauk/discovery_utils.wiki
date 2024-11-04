@@ -7,7 +7,41 @@ Presently, the vector databases are available for the datasets listed in the tab
 |Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|Yes|
 |Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|Yes|
 
-## Loading the database
+The vector database are not updated automatically as of yet - we can implement that to happen simultaneously with other enrichments in the near future.
+
+## Using the vector databases with data getters
+
+Some data getters have easy-to-use wrappers around these functionalities. For example:
+
+```python
+from discovery_utils.getters import gtr
+GTR = gtr.GtrGetters(vector_db_path = 'path/to/your/vector_db/folder')
+```
+
+Vector searches
+
+```python
+GTR.vector_search("your query goes here", n_results=10)
+```
+
+Full text searches
+
+```python
+GTR.text_search("your query goes here", n_results=10)
+```
+
+You can access the LanceDB table with `GTR.vector_db` and use LanceDB syntax for more customised searches.
+
+You need to define a local path to the vector database because this will download the vector database from S3 and then load the local version when you need it. Downloading it every time would be impractical as the database is fairly large (GBs). 
+
+A good local path could look like `PROJECT_DIR / "tmp/vector_db"`
+
+Remember to gitignore this path!
+
+
+## Using the vector databases (general examples)
+
+### Loading the database
 Here's an example how you can download vector database of Gateway to Research data (to test this, you could clone this repo or install this repo as a package in your own project).
 
 ```python
@@ -25,12 +59,6 @@ try:
 except:
     pass
 ```
-
-You need to define LOCAL_VECTOR_DB_PATH because this will download the vector database locally and then load it from the local folder when you need it. Downloading it every time would be impractical as the database is fairly large (GBs). 
-
-A good local path might look like PROJECT_DIR / "tmp/vector_db"
-
-Remember to gitignore the LOCAL_VECTOR_DB_PATH!
 
 ## Text search
 
@@ -54,16 +82,3 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 vector = model.encode([query])[0]
 table.search(vector).limit(10).to_pandas()
 ```
-
-## Integration with data getters
-
-Some data getters have easy-to-use wrappers around these functionalities. For example:
-
-```python
-from discovery_utils.getters import gtr
-
-GTR = gtr.GtrGetters(vector_db_path = 'path/to/your/vector_db/folder')
-
-GTR.vector_search("your query goes here")
-```
-
