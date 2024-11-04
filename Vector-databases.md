@@ -7,7 +7,7 @@ Presently, the vector databases are available for the datasets listed in the tab
 |Gateway to Research|gtr-lancedb|project_embeddings|all-MiniLM-L6-v2|
 |Crunchbase|crunchbase-lancedb|company_embeddings|all-MiniLM-L6-v2|
 
-## Loading the database (general example)
+## Loading the database
 Here's an example how you can download vector database of Gateway to Research data (after installing this repo as a package in your project)
 
 ```python
