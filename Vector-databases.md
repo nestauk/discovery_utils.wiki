@@ -39,6 +39,8 @@ Text (keyword) search can be done by indicating `query_type = "fts"`
 table.search(query,query_type="fts").select(["id", "text"]).limit(10).to_pandas()
 ```
 
+You might need to run `table.create_fts_index("text")` if you're doing the search for the first time.
+
 ## Vector search
 
 Vector search involves calculating the vector and for your query and then using it with the `search` function.
