@@ -39,7 +39,7 @@ test_data = {
 ```
 
 Initialise the `LLMProcessor` and run it
-```
+```python
 processor = LLMProcessor(
     output_path="output.jsonl", # path to the output file
     system_message=system_message, # system message
@@ -56,7 +56,7 @@ You can adjust `batch_size` and `sleep_time` parameters of the `run()` function 
 
 If you're using a scope config file (as you would do when using `discovery_utils.utils.search` module), then you can create a system message directly from the config file
 
-```
+```python
 from discovery_utils.utils.llm.batch_check import generate_system_message
 
 system_message = generate_system_message("config.yaml")
